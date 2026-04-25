@@ -1,17 +1,30 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function EditModal({ item, updateItem, closeModal }) {
-  const [title, setTitle] = useState(item.title);
+  const [title, setTitle] = useState("");
 
-  const handleSave = () => {
-    if (!title) return;
-    updateItem(item.id, { title });
+  useEffect(() => {
+    if (item) setTitle(item.title || "");
+  }, [item]);
+
+  const handleSave = async () => {
+    if (!title.trim()) return;
+
+    await updateItem(item.id, { title: title.trim() });
+    closeModal();
   };
 
+  const handleCancel = () => {
+    closeModal();
+  };
+
+  if (!item) return null;
+
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center">
-      <div className="bg-white text-black p-6 rounded-lg w-[300px]">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+      <div className="bg-white text-black p-6 rounded-lg w-[320px]">
+
         <h2 className="mb-3 font-semibold">Edit Item</h2>
 
         <input
@@ -21,6 +34,7 @@ export default function EditModal({ item, updateItem, closeModal }) {
         />
 
         <div className="flex justify-between">
+
           <button
             onClick={handleSave}
             className="bg-green-500 text-white px-4 py-1 rounded"
@@ -29,11 +43,12 @@ export default function EditModal({ item, updateItem, closeModal }) {
           </button>
 
           <button
-            onClick={closeModal}
-            className="text-gray-500"
+            onClick={handleCancel}
+            className="text-gray-600"
           >
             Cancel
           </button>
+
         </div>
       </div>
     </div>
