@@ -67,7 +67,7 @@ export default function Home() {
             className="md:hidden text-gray-900"
             onClick={() => setSidebarOpen(!sidebarOpen)}
           >
-            MENU
+          <img src="/menu.png" alt="Menu" className="w-6 h-6" /> 
           </button>
 
           <h1 className="text-lg font-semibold">Dashboard</h1>
